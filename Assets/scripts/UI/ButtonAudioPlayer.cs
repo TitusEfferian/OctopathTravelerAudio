@@ -48,10 +48,10 @@ public class ButtonAudioPlayer : MonoBehaviour
     void OnEnable()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
-        forLightButton = root.Q<Button>("ForLight");
+        forLightButton = root.Q<Button>("ForRedemption");
         forLightButton.clicked += PlayForLight;
 
-        forLightBuilUpButton = root.Q<Button>("ForLightBuildUp");
+        forLightBuilUpButton = root.Q<Button>("Battle1");
         forLightBuilUpButton.clicked += RequestBuildUp;
     }
 
