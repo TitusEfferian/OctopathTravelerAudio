@@ -1,0 +1,31 @@
+using UnityEngine;
+
+public class CharacterTheme : ScriptableObject
+{
+    [Header("Identity")]
+    public string characterName;
+    [Tooltip("UXML name attribute of the button that starts this theme. e.g., 'ForLight'")]
+    public string mainButtonName;
+
+    [Header("Main Loop")]
+    public AudioClip mainLoopClip;
+    public float loopStart = 0f;
+    public float loopEnd = 26f;
+
+    [Header("Build-Up Section")]
+    public float buildUpJumpTo = 27f;
+    public float buildUpEnd = 40f;
+
+    [Header("Tempo / Bar Grid")]
+    public float bpm = 164f;
+    public int beatsPerBar = 4;
+    public float gridOffset = 0f;
+
+    [Header("Battle (optional — leave clip null to skip the battle swap)")]
+    public AudioClip battleClip;
+    public float battleLoopStart = 0f;
+    public float battleLoopEnd = 60f;
+
+    public float BarLength => 60f / bpm * beatsPerBar;
+
+}
