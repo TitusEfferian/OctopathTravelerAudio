@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2487ac680c890141942ea96d227470e, type: 3}
+  m_Name: ForLight
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterTheme
+  characterName: ophilia
+  mainButtonName: ForLight
+  mainLoopClip: {fileID: 8300000, guid: d05e84750581fd1479ec8d18e4a7a60c, type: 3}
+  loopStart: 0.343
+  loopEnd: 26.85
+  buildUpJumpTo: 26.85
+  buildUpEnd: 32.174
+  bpm: 164
+  beatsPerBar: 4
+  gridOffset: 0
+  battleClip: {fileID: 8300000, guid: 6bccb8fd37b018341a747358255f0ba8, type: 3}
+  battleLoopStart: 0.432
+  battleLoopEnd: 60

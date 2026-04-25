@@ -444,6 +444,7 @@ GameObject:
   - component: {fileID: 1070141849}
   - component: {fileID: 1070141852}
   - component: {fileID: 1070141851}
+  - component: {fileID: 1070141853}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -496,7 +497,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1070141848}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 18e769c89fcf0994caafeda61ad7e5ac, type: 3}
   m_Name: 
@@ -610,6 +611,24 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1070141853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1070141848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 011315139d6d6624781f31c5c1b6f9c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicSystem
+  themes:
+  - {fileID: 11400000, guid: a0553fc2a67db9442a0506daf7e2b42e, type: 2}
+  - {fileID: 11400000, guid: deaa3c6a4326b2848a07a049bc4504ba, type: 2}
+  - {fileID: 11400000, guid: 159541e30df20b745a6f2ab35b5c6053, type: 2}
+  - {fileID: 11400000, guid: c0926ff617b100f48b91f0885e404164, type: 2}
+  buildUpButtonName: Battle1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

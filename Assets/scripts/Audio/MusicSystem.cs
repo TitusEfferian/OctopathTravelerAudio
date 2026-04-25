@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+[RequireComponent(typeof(UIDocument))]
+[RequireComponent(typeof(AudioSource))]
 public class MusicSystem : MonoBehaviour
 {
     [SerializeField] private CharacterTheme[] themes;
@@ -129,8 +131,8 @@ public class MusicSystem : MonoBehaviour
             {
                 button.clicked -= handler;
             }
-            subscriptions.Clear();
         }
+        subscriptions.Clear();
     }
 
 

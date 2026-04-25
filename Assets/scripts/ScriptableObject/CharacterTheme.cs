@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[CreateAssetMenu(fileName = "CharacterTheme", menuName = "Audio/Character Theme", order = 0)]
 public class CharacterTheme : ScriptableObject
 {
     [Header("Identity")]
