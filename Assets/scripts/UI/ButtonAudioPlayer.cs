@@ -16,8 +16,16 @@ public class ButtonAudioPlayer : MonoBehaviour
     [Tooltip("where to jump to when the build up")]
     [SerializeField] private float buildUpJumpTo = 27f;
 
-    [Tooltip("Transition allowed position in seconds. the build-up jump waits until one of these is crossed")]
-    [SerializeField] private float[] markers = { 0.3f, 1.7634f, 3.2268f, 4.6902f, 6.1537f, 7.6171f, 9.0805f, 10.5439f, 12.0073f, 13.4707f, 14.9341f, 16.3976f, 17.8610f, 19.3244f, 20.7878f, 22.2512f, 23.7146f, 25.1780f };
+    [Tooltip("Tempo of the music in beats per minute")]
+    [SerializeField] private float bpm = 164f;
+
+    [Tooltip("Beats per bar (4 for 4/4 time signature)")]
+    [SerializeField] private int beatsPerBar = 4;
+
+    [Tooltip("Time offset (in seconds) of bar 0. Use this to align the bar grid to the music's first downbeat.")]
+    [SerializeField] private float gridOffset = 0.3f;
+
+    private float BarLength => 60f / bpm * beatsPerBar;
 
     private Button forLightButton;
     private Button forLightBuilUpButton;
@@ -104,15 +112,13 @@ public class ButtonAudioPlayer : MonoBehaviour
 
     private bool AnyMarkerIn(float lo, float hi)
     {
-        for (int a = 0; a < markers.Length; a++)
-        {
-            float m = markers[a];
-            if (m >= lo && m < hi)
-            {
-                return true;
-            }
-        }
-        return false;
+        // Smallest bar boundary B such that B >= lo
+        float bar;
+        if (lo <= gridOffset)
+            bar = gridOffset;
+        else
+            bar = gridOffset + Mathf.Ceil((lo - gridOffset) / BarLength) * BarLength;
 
+        return bar < hi;
     }
 }

@@ -503,14 +503,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonAudioPlayer
   audioSource: {fileID: 1070141852}
   mainLoopClip: {fileID: 8300000, guid: d05e84750581fd1479ec8d18e4a7a60c, type: 3}
-  loopStart: 0
-  loopEnd: 26
-  buildUpJumpTo: 27
-  markers:
-  - 6.6
-  - 13.2
-  - 19.8
-  - 26.4
+  loopStart: 0.4
+  loopEnd: 26.122
+  buildUpJumpTo: 26.854
+  bpm: 164
+  beatsPerBar: 4
+  gridOffset: 0
 --- !u!82 &1070141852
 AudioSource:
   m_ObjectHideFlags: 0
