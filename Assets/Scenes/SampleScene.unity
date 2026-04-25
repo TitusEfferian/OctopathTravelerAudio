@@ -502,10 +502,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonAudioPlayer
   audioSource: {fileID: 1070141852}
-  mainLoopClip: {fileID: 8300000, guid: d05e84750581fd1479ec8d18e4a7a60c, type: 3}
-  loopStart: 0.4
+  mainLoopClip: {fileID: 8300000, guid: c365e6be0ad7ebf41be0381cd65b8011, type: 3}
+  battleClip: {fileID: 8300000, guid: 6bccb8fd37b018341a747358255f0ba8, type: 3}
+  loopStart: 0.404
   loopEnd: 26.122
-  buildUpJumpTo: 26.854
+  buildUpJumpTo: 29.704
+  buildUpEnd: 35.473
+  battleLoopStart: 0.432
+  battleLoopEnd: 206.22
   bpm: 164
   beatsPerBar: 4
   gridOffset: 0

@@ -6,6 +6,7 @@ public class ButtonAudioPlayer : MonoBehaviour
 {
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip mainLoopClip;
+    [SerializeField] private AudioClip battleClip;
 
     [Tooltip("loop region start, in seconds")]
     [SerializeField] private float loopStart = 0f;
@@ -15,6 +16,15 @@ public class ButtonAudioPlayer : MonoBehaviour
 
     [Tooltip("where to jump to when the build up")]
     [SerializeField] private float buildUpJumpTo = 27f;
+
+    [Tooltip("when build-up section ends. At this time, playback automatically swaps to battleClip.")]
+    [SerializeField] private float buildUpEnd = 40f;
+
+    [Tooltip("battle loop region start, in seconds (within battleClip). Battle music starts here on swap.")]
+    [SerializeField] private float battleLoopStart = 0f;
+
+    [Tooltip("battle loop region end, in seconds (within battleClip). Battle music wraps from here back to battleLoopStart.")]
+    [SerializeField] private float battleLoopEnd = 60f;
 
     [Tooltip("Tempo of the music in beats per minute")]
     [SerializeField] private float bpm = 164f;
@@ -32,6 +42,7 @@ public class ButtonAudioPlayer : MonoBehaviour
 
     private bool pendingBuildUp;
     private bool isLoopingMain;
+    private bool isLoopingBattle;
     private float lastTime;
 
     void OnEnable()
@@ -62,6 +73,7 @@ public class ButtonAudioPlayer : MonoBehaviour
 
         pendingBuildUp = false;
         isLoopingMain = true;
+        isLoopingBattle = false;
         lastTime = loopStart;
     }
 
@@ -95,6 +107,25 @@ public class ButtonAudioPlayer : MonoBehaviour
         {
             audioSource.time = loopStart;
             lastTime = loopStart;
+            return;
+        }
+
+        if (!isLoopingMain && battleClip != null && audioSource.clip != battleClip && currentTime >= buildUpEnd)
+        {
+            Debug.Log("trigger at battle swap");
+            audioSource.clip = battleClip;
+            audioSource.loop = false;
+            audioSource.time = battleLoopStart;
+            audioSource.Play();
+            isLoopingBattle = true;
+            lastTime = battleLoopStart;
+            return;
+        }
+
+        if (isLoopingBattle && currentTime >= battleLoopEnd)
+        {
+            audioSource.time = battleLoopStart;
+            lastTime = battleLoopStart;
             return;
         }
 
