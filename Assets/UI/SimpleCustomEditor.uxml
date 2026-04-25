@@ -9,7 +9,7 @@
             <ui:Button text="For Revenge&#10;" name="ForRevenge" style="width: 240px;"/>
         </ui:GroupBox>
         <ui:GroupBox name="BuildUp" style="flex-direction: column;">
-            <ui:Button text="For Light Build Up&#10;" style="width: 240px;"/>
+            <ui:Button text="For Light Build Up&#10;" name="ForLightBuildUp" style="width: 240px;"/>
             <ui:Button text="For Redemption Build Up&#10;" style="width: 240px;"/>
             <ui:Button text="For Truth Build Up&#10;" style="width: 240px;"/>
             <ui:Button text="For Revenge Build Up&#10;" style="width: 240px;"/>
