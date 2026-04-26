@@ -3,18 +3,18 @@
     <ui:Label text="Octopath Traveler Sound Programming Exploration&#10;" class="custom-label" style="color: rgb(0, 0, 0);"/>
     <ui:GroupBox style="flex-direction: row; justify-content: space-evenly;">
         <ui:GroupBox name="PreBattle" style="flex-direction: column;">
-            <ui:Button text="For Light" name="ForLight" style="width: 240px;"/>
-            <ui:Button text="For Truth" name="ForTruth" style="width: 240px;"/>
-            <ui:Button text="For Treasure&#10;" name="ForTreasure" style="width: 240px;"/>
-            <ui:Button text="For Redemption" name="ForRedemption" style="width: 240px;"/>
-            <ui:Button text="For Revenge&#10;" name="ForRevenge" style="width: 240px;"/>
-            <ui:Button text="For Succor&#10;" name="ForSuccor" style="width: 240px;"/>
-            <ui:Button text="For Freedom&#10;" name="ForFreedom" style="width: 240px;"/>
-            <ui:Button text="For Master&#10;" name="ForMaster" style="width: 240px;"/>
+            <ui:Button text="For Light / 光のために" name="ForLight" style="width: 240px;"/>
+            <ui:Button text="For Truth / 真実のために" name="ForTruth" style="width: 240px;"/>
+            <ui:Button text="For Treasure / 宝物のために&#10;" name="ForTreasure" style="width: 240px;"/>
+            <ui:Button text="For Redemption / 贖罪のために" name="ForRedemption" style="width: 240px;"/>
+            <ui:Button text="For Revenge / 復讐のために&#10;" name="ForRevenge" style="width: 240px;"/>
+            <ui:Button text="For Succor / 救済のために&#10;" name="ForSuccor" style="width: 240px;"/>
+            <ui:Button text="For Freedom / 自由のために&#10;" name="ForFreedom" style="width: 240px;"/>
+            <ui:Button text="For Master / 師匠のために&#10;" name="ForMaster" style="width: 240px;"/>
         </ui:GroupBox>
         <ui:GroupBox name="Battle" style="flex-direction: column; justify-content: center;">
-            <ui:Button text="Battle 1" name="Battle1" style="width: 240px;"/>
-            <ui:Button text="Battle 2" name="Battle2" style="width: 240px;"/>
+            <ui:Button text="Battle 1 / バトル1" name="Battle1" style="width: 240px;"/>
+            <ui:Button text="Battle 2 / バトル2" name="Battle2" style="width: 240px;"/>
         </ui:GroupBox>
     </ui:GroupBox>
 </ui:UXML>
