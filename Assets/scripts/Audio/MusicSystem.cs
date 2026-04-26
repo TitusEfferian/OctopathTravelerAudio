@@ -193,13 +193,13 @@ public class MusicSystem : MonoBehaviour
     {
         if (curr >= prev)
         {
-            return AnyMarketIn(prev, curr);
+            return AnyMarkerIn(prev, curr);
         }
 
-        return AnyMarketIn(prev, currentTheme.loopEnd) || AnyMarketIn(currentTheme.loopStart, curr);
+        return AnyMarkerIn(prev, currentTheme.loopEnd) || AnyMarkerIn(currentTheme.loopStart, curr);
     }
 
-    private bool AnyMarketIn(float lo, float hi)
+    private bool AnyMarkerIn(float lo, float hi)
     {
         float offset = currentTheme.gridOffset;
         float barLength = currentTheme.BarLength;
