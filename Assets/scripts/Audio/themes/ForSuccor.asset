@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: ForSuccor
   m_EditorClassIdentifier: Assembly-CSharp::CharacterTheme
   characterName: alfyn
-  mainButtonName: 
-  mainLoopClip: {fileID: 0}
-  loopStart: 0
+  mainButtonName: ForSuccor
+  mainLoopClip: {fileID: 8300000, guid: d2ac62be6dfe0d0419c4bb47e4c010c6, type: 3}
+  loopStart: 0.351
   loopEnd: 26
-  buildUpJumpTo: 27
-  buildUpEnd: 40
+  buildUpJumpTo: 41.377
+  buildUpEnd: 47.476
   bpm: 164
   beatsPerBar: 4
   gridOffset: 0
-  battleClip: {fileID: 0}
-  battleLoopStart: 0
+  battleClip: {fileID: 8300000, guid: 6bccb8fd37b018341a747358255f0ba8, type: 3}
+  battleLoopStart: 0.432
   battleLoopEnd: 60
