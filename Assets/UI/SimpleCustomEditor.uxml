@@ -1,0 +1,20 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/SimpleCustomEditor.uss?fileID=7433441132597879392&amp;guid=a8339286f1e8e2b4daa79834014303b5&amp;type=3#SimpleCustomEditor"/>
+    <ui:Label text="Octopath Traveler Sound Programming Exploration&#10;" class="custom-label" style="color: rgb(0, 0, 0);"/>
+    <ui:GroupBox style="flex-direction: row; justify-content: space-evenly;">
+        <ui:GroupBox name="PreBattle" style="flex-direction: column;">
+            <ui:Button text="For Light" name="ForLight" style="width: 240px;"/>
+            <ui:Button text="For Truth" name="ForTruth" style="width: 240px;"/>
+            <ui:Button text="For Treasure&#10;" name="ForTreasure" style="width: 240px;"/>
+            <ui:Button text="For Redemption" name="ForRedemption" style="width: 240px;"/>
+            <ui:Button text="For Revenge&#10;" name="ForRevenge" style="width: 240px;"/>
+            <ui:Button text="For Succor&#10;" name="ForSuccor" style="width: 240px;"/>
+            <ui:Button text="For Freedom&#10;" name="ForFreedom" style="width: 240px;"/>
+            <ui:Button text="For Master&#10;" name="ForMaster" style="width: 240px;"/>
+        </ui:GroupBox>
+        <ui:GroupBox name="Battle" style="flex-direction: column; justify-content: center;">
+            <ui:Button text="Battle 1" name="Battle1" style="width: 240px;"/>
+            <ui:Button text="Battle 2" name="Battle2" style="width: 240px;"/>
+        </ui:GroupBox>
+    </ui:GroupBox>
+</ui:UXML>
