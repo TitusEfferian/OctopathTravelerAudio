@@ -631,6 +631,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 26289f73f289e7143bf80cc073f1a1c5, type: 2}
   - {fileID: 11400000, guid: 914ac9d00ccf7b24a96446658be9b443, type: 2}
   - {fileID: 11400000, guid: 295a2d3721afc804faae3cc3a76ddf94, type: 2}
+  - {fileID: 11400000, guid: cf4ede84ba2a2514896181cb1a716920, type: 2}
   buildUpButtonName: Battle1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

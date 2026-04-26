@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: ForMaster
   m_EditorClassIdentifier: Assembly-CSharp::CharacterTheme
   characterName: haanit
-  mainButtonName: 
-  mainLoopClip: {fileID: 0}
-  loopStart: 0
+  mainButtonName: ForMaster
+  mainLoopClip: {fileID: 8300000, guid: 4fe38a39d429c934ca680866075a19b3, type: 3}
+  loopStart: 0.356
   loopEnd: 26
-  buildUpJumpTo: 27
-  buildUpEnd: 40
+  buildUpJumpTo: 32.674
+  buildUpEnd: 38.862
   bpm: 164
   beatsPerBar: 4
   gridOffset: 0
-  battleClip: {fileID: 0}
-  battleLoopStart: 0
+  battleClip: {fileID: 8300000, guid: 6bccb8fd37b018341a747358255f0ba8, type: 3}
+  battleLoopStart: 0.432
   battleLoopEnd: 60
