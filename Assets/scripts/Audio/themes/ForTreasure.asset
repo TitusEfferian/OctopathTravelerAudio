@@ -17,11 +17,19 @@ MonoBehaviour:
   mainLoopClip: {fileID: 8300000, guid: c3000cca91ccda744924eaccf2b36a1c, type: 3}
   loopStart: 0.35
   loopEnd: 26
-  buildUpJumpTo: 35.268
-  buildUpEnd: 42.378
   bpm: 164
   beatsPerBar: 4
   gridOffset: 0
-  battleClip: {fileID: 8300000, guid: 6bccb8fd37b018341a747358255f0ba8, type: 3}
-  battleLoopStart: 0.432
-  battleLoopEnd: 60
+  buildUpPaths:
+  - buttonName: Battle1
+    buildUpJumpTo: 35.268
+    buildUpEnd: 42.378
+    battleClip: {fileID: 8300000, guid: 1a65108ef6a13a943b902696827653cd, type: 3}
+    battleLoopStart: 0.432
+    battleLoopEnd: 60
+  - buttonName: Battle2
+    buildUpJumpTo: 35.268
+    buildUpEnd: 42.378
+    battleClip: {fileID: 8300000, guid: 6bccb8fd37b018341a747358255f0ba8, type: 3}
+    battleLoopStart: 0.432
+    battleLoopEnd: 60

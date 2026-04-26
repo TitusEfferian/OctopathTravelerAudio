@@ -8,11 +8,12 @@ using UnityEngine.UIElements;
 public class MusicSystem : MonoBehaviour
 {
     [SerializeField] private CharacterTheme[] themes;
-    [SerializeField] private string buildUpButtonName = "Battle1";
     private AudioSource audioSource;
     private CharacterTheme currentTheme;
 
     private bool pendingBuildUp;
+    private CharacterTheme.BuildUpPath activePath;
+
     private bool isLoopingMain;
     private bool isLoopingBattle;
     private float lastTime;
@@ -38,16 +39,24 @@ public class MusicSystem : MonoBehaviour
             {
                 theme.mainLoopClip.LoadAudioData();
             }
-            if (theme.battleClip != null)
+            if (theme.buildUpPaths == null)
             {
-                theme.battleClip.LoadAudioData();
+                continue;
+            }
+            foreach (var path in theme.buildUpPaths)
+            {
+                if (path != null && path.battleClip != null)
+                {
+                    path.battleClip.LoadAudioData();
+                }
             }
         }
     }
+
     void OnEnable()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
-        // Bind one main button per theme
+
         foreach (var theme in themes)
         {
             if (theme == null)
@@ -55,6 +64,8 @@ public class MusicSystem : MonoBehaviour
                 continue;
             }
             var capturedTheme = theme;
+
+            // Bind one main button per theme
             var mainBtn = root.Q<Button>(capturedTheme.mainButtonName);
             if (mainBtn != null)
             {
@@ -62,39 +73,53 @@ public class MusicSystem : MonoBehaviour
                 mainBtn.clicked += handler;
                 subscriptions.Add((mainBtn, handler));
             }
-        }
 
-        // Bind one global build-up button
-        var buildBtn = root.Q<Button>(buildUpButtonName);
-        if (buildBtn != null)
-        {
-            Action handler = () => RequestBuildUp();
-            buildBtn.clicked += handler;
-            subscriptions.Add((buildBtn, handler));
-
+            // Bind one button per build-up path
+            if (capturedTheme.buildUpPaths == null)
+            {
+                continue;
+            }
+            foreach (var path in capturedTheme.buildUpPaths)
+            {
+                if (path == null || string.IsNullOrEmpty(path.buttonName))
+                {
+                    continue;
+                }
+                var capturedPath = path;
+                var buildBtn = root.Q<Button>(capturedPath.buttonName);
+                if (buildBtn == null)
+                {
+                    continue;
+                }
+                Action handler = () => RequestBuildUp(capturedTheme, capturedPath);
+                buildBtn.clicked += handler;
+                subscriptions.Add((buildBtn, handler));
+            }
         }
     }
+
     // Update is called once per frame
     void Update()
     {
-        if(currentTheme == null || !audioSource.isPlaying)
+        if (currentTheme == null || !audioSource.isPlaying)
         {
             return;
         }
 
         float currentTime = audioSource.time;
+
         // (1) build-up jump on next bar boundary
-        if (pendingBuildUp && MarkerCrossed(lastTime ,currentTime))
+        if (pendingBuildUp && activePath != null && MarkerCrossed(lastTime, currentTime))
         {
-            audioSource.time = currentTheme.buildUpJumpTo;
+            audioSource.time = activePath.buildUpJumpTo;
             pendingBuildUp = false;
             isLoopingMain = false;
-            lastTime = currentTheme.buildUpJumpTo;
+            lastTime = activePath.buildUpJumpTo;
             return;
         }
 
         // (2) main loop wrap
-        if(isLoopingMain&&currentTime>=currentTheme.loopEnd)
+        if (isLoopingMain && currentTime >= currentTheme.loopEnd)
         {
             audioSource.time = currentTheme.loopStart;
             lastTime = currentTheme.loopStart;
@@ -102,24 +127,29 @@ public class MusicSystem : MonoBehaviour
         }
 
         // (3) battle clip swap at end of build-up
-        if(!isLoopingMain && currentTheme.battleClip != null && audioSource.clip != currentTheme.battleClip && currentTime>=currentTheme.buildUpEnd)
+        if (!isLoopingMain
+            && activePath != null
+            && activePath.battleClip != null
+            && audioSource.clip != activePath.battleClip
+            && currentTime >= activePath.buildUpEnd)
         {
-            audioSource.clip = currentTheme.battleClip;
+            audioSource.clip = activePath.battleClip;
             audioSource.loop = false;
-            audioSource.time = currentTheme.battleLoopStart;
+            audioSource.time = activePath.battleLoopStart;
             audioSource.Play();
             isLoopingBattle = true;
-            lastTime = currentTheme.battleLoopStart;
+            lastTime = activePath.battleLoopStart;
             return;
         }
 
         // (4) battle loop wrap
-        if(isLoopingBattle && currentTime>=currentTheme.battleLoopEnd)
+        if (isLoopingBattle && activePath != null && currentTime >= activePath.battleLoopEnd)
         {
-            audioSource.time = currentTheme.battleLoopStart;
-            lastTime = currentTheme.battleLoopStart;
+            audioSource.time = activePath.battleLoopStart;
+            lastTime = activePath.battleLoopStart;
             return;
         }
+
         lastTime = currentTime;
     }
 
@@ -145,15 +175,18 @@ public class MusicSystem : MonoBehaviour
         audioSource.Play();
 
         pendingBuildUp = false;
+        activePath = null;
         isLoopingMain = true;
         isLoopingBattle = false;
         lastTime = theme.loopStart;
     }
 
-    private void RequestBuildUp()
+    private void RequestBuildUp(CharacterTheme theme, CharacterTheme.BuildUpPath path)
     {
-        if (currentTheme == null || !audioSource.isPlaying) return;
+        if (currentTheme != theme || !audioSource.isPlaying) return;
+        if (!isLoopingMain) return;
         pendingBuildUp = true;
+        activePath = path;
     }
 
     private bool MarkerCrossed(float prev, float curr)
@@ -161,7 +194,6 @@ public class MusicSystem : MonoBehaviour
         if (curr >= prev)
         {
             return AnyMarketIn(prev, curr);
-
         }
 
         return AnyMarketIn(prev, currentTheme.loopEnd) || AnyMarketIn(currentTheme.loopStart, curr);
