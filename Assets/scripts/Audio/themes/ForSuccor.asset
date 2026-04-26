@@ -18,7 +18,7 @@ MonoBehaviour:
   loopStart: 0.351
   loopEnd: 26
   buildUpJumpTo: 41.377
-  buildUpEnd: 47.476
+  buildUpEnd: 47.291
   bpm: 164
   beatsPerBar: 4
   gridOffset: 0
