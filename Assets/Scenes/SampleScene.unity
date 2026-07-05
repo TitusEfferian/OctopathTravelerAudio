@@ -443,7 +443,6 @@ GameObject:
   - component: {fileID: 1070141850}
   - component: {fileID: 1070141849}
   - component: {fileID: 1070141852}
-  - component: {fileID: 1070141851}
   - component: {fileID: 1070141853}
   m_Layer: 0
   m_Name: GameObject
@@ -490,30 +489,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1070141851
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1070141848}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 18e769c89fcf0994caafeda61ad7e5ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonAudioPlayer
-  audioSource: {fileID: 1070141852}
-  mainLoopClip: {fileID: 8300000, guid: c365e6be0ad7ebf41be0381cd65b8011, type: 3}
-  battleClip: {fileID: 8300000, guid: 6bccb8fd37b018341a747358255f0ba8, type: 3}
-  loopStart: 0.404
-  loopEnd: 26.122
-  buildUpJumpTo: 29.704
-  buildUpEnd: 35.473
-  battleLoopStart: 0.432
-  battleLoopEnd: 206.22
-  bpm: 164
-  beatsPerBar: 4
-  gridOffset: 0
 --- !u!82 &1070141852
 AudioSource:
   m_ObjectHideFlags: 0
@@ -632,7 +607,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 914ac9d00ccf7b24a96446658be9b443, type: 2}
   - {fileID: 11400000, guid: 295a2d3721afc804faae3cc3a76ddf94, type: 2}
   - {fileID: 11400000, guid: cf4ede84ba2a2514896181cb1a716920, type: 2}
-  buildUpButtonName: Battle1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
